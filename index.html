@@ -1,0 +1,828 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Rupsa Bhaduri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --lime: #c8f135;
+    --coral: #ff4d4d;
+    --cyan: #00e5ff;
+    --violet: #b400ff;
+    --orange: #ff7a00;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 14px; height: 14px;
+    background: var(--lime);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease, background 0.2s ease, width 0.2s ease, height 0.2s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor.hover { width: 40px; height: 40px; background: var(--cyan); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-name span { color: var(--coral); }
+
+  .hero-roles {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .role-pill {
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .pill-1 { background: var(--lime); color: var(--black); }
+  .pill-2 { background: var(--coral); color: var(--white); }
+  .pill-3 { background: var(--cyan); color: var(--black); }
+  .pill-4 { background: var(--violet); color: var(--white); }
+
+  .hero-desc {
+    margin-top: 2rem;
+    max-width: 380px;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0;
+    color: rgba(245,240,232,0.65);
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+
+  .btn {
+    padding: 0.85rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-primary { background: var(--lime); color: var(--black); font-weight: 700; }
+  .btn-primary:hover { box-shadow: 0 10px 30px rgba(200,241,53,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(245,240,232,0.3);
+  }
+  .btn-outline:hover { border-color: var(--white); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+  }
+  .blob-1 { width: 420px; height: 420px; background: var(--coral); top: -80px; right: -80px; animation: float 8s ease-in-out infinite; }
+  .blob-2 { width: 300px; height: 300px; background: var(--violet); bottom: 60px; right: 120px; animation: float 10s ease-in-out infinite reverse; }
+  .blob-3 { width: 200px; height: 200px; background: var(--cyan); top: 50%; left: 10px; animation: float 7s ease-in-out infinite 1s; }
+
+  .hero-photo-frame {
+    position: absolute;
+    bottom: 4rem; left: 50%; transform: translateX(-50%);
+    width: 260px; height: 320px;
+    border: 3px solid var(--lime);
+    overflow: hidden;
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-photo-placeholder {
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    color: rgba(245,240,232,0.3);
+  }
+  .hero-photo-placeholder svg { width: 48px; height: 48px; }
+  .hero-photo-placeholder span { font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    animation: fadeIn 1s 1.5s forwards;
+    opacity: 0;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(200,241,53,0.8), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    padding: 1.5rem 0;
+    background: var(--lime);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    color: var(--black);
+    padding: 0 2rem;
+  }
+  .marquee-dot { color: var(--coral); }
+
+  /* SECTION BASE */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 1.05rem; line-height: 1.8; color: rgba(245,240,232,0.7); margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--white); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card {
+    padding: 1.8rem;
+    border: 1px solid rgba(245,240,232,0.1);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover { border-color: var(--lime); transform: translateY(-4px); }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .stat-card:nth-child(1)::before { background: var(--lime); }
+  .stat-card:nth-child(2)::before { background: var(--coral); }
+  .stat-card:nth-child(3)::before { background: var(--cyan); }
+  .stat-card:nth-child(4)::before { background: var(--violet); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    line-height: 1;
+  }
+  .stat-card:nth-child(1) .stat-num { color: var(--lime); }
+  .stat-card:nth-child(2) .stat-num { color: var(--coral); }
+  .stat-card:nth-child(3) .stat-num { color: var(--cyan); }
+  .stat-card:nth-child(4) .stat-num { color: var(--violet); }
+  .stat-label { font-size: 0.8rem; color: rgba(245,240,232,0.5); margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+  /* SKILLS */
+  .skills-section { background: #0f0f0f; }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(245,240,232,0.06); }
+  .skill-block {
+    padding: 2.5rem 2rem;
+    background: #0f0f0f;
+    transition: background 0.3s;
+    position: relative;
+  }
+  .skill-block:hover { background: #181818; }
+  .skill-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+  }
+  .skill-block:nth-child(1) .skill-icon { background: rgba(200,241,53,0.15); }
+  .skill-block:nth-child(2) .skill-icon { background: rgba(255,77,77,0.15); }
+  .skill-block:nth-child(3) .skill-icon { background: rgba(0,229,255,0.15); }
+  .skill-block:nth-child(4) .skill-icon { background: rgba(180,0,255,0.15); }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+  .skill-block:nth-child(1) .skill-name { color: var(--lime); }
+  .skill-block:nth-child(2) .skill-name { color: var(--coral); }
+  .skill-block:nth-child(3) .skill-name { color: var(--cyan); }
+  .skill-block:nth-child(4) .skill-name { color: var(--violet); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .skill-tag {
+    font-size: 0.68rem;
+    font-family: 'Space Mono', monospace;
+    padding: 0.25rem 0.6rem;
+    background: rgba(245,240,232,0.06);
+    color: rgba(245,240,232,0.5);
+    border-radius: 4px;
+  }
+  .skill-desc { font-size: 0.88rem; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  /* WORK */
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: #141414;
+    border: 1px solid rgba(245,240,232,0.06);
+    cursor: none;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .work-card:hover { transform: scale(1.02); }
+  .work-card-img {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    transition: transform 0.5s ease;
+  }
+  .work-card:hover .work-card-img { transform: scale(1.08); }
+  .card-c1 { background: linear-gradient(135deg, #1a0a2e 0%, #3d0068 100%); }
+  .card-c2 { background: linear-gradient(135deg, #0a1e14 0%, #004d2a 100%); }
+  .card-c3 { background: linear-gradient(135deg, #2e0a0a 0%, #680000 100%); }
+  .card-c4 { background: linear-gradient(135deg, #0a1a2e 0%, #003d5c 100%); }
+  .card-c5 { background: linear-gradient(135deg, #1e1a00 0%, #4d4400 100%); }
+  .card-c6 { background: linear-gradient(135deg, #1a000a 0%, #4d0023 100%); }
+  .work-card-overlay {
+    position: absolute; inset: 0;
+    padding: 1.8rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .work-card:hover .work-card-overlay { opacity: 1; }
+  .work-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .work-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.04em; }
+  .work-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .work-card:hover .work-arrow { opacity: 1; transform: scale(1); }
+
+  /* FEATURED (wide card) */
+  .work-featured { grid-column: span 2; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--lime);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    padding: 6rem 3rem;
+  }
+  .contact-section .section-label { color: rgba(0,0,0,0.5); }
+  .contact-section .section-title { color: var(--black); margin-bottom: 1rem; }
+  .contact-desc { color: rgba(0,0,0,0.6); font-size: 1rem; line-height: 1.7; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-input {
+    padding: 1rem 1.2rem;
+    background: rgba(0,0,0,0.08);
+    border: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-input::placeholder { color: rgba(0,0,0,0.4); }
+  .contact-input:focus { border-color: var(--black); }
+  .contact-textarea { resize: vertical; min-height: 120px; }
+  .btn-dark {
+    background: var(--black);
+    color: var(--lime);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border: none;
+    cursor: none;
+    align-self: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-dark:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+  /* TOAST NOTIFICATION */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(200, 241, 53, 0.95);
+    color: var(--black);
+    padding: 1rem 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: translateY(150%);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .toast.show {
+    transform: translateY(0);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,240,232,0.3); font-family: 'Space Mono', monospace; }
+  .footer-socials { display: flex; gap: 1.2rem; }
+  .footer-socials a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--lime); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .work-featured { grid-column: span 1; }
+    .contact-section { grid-template-columns: 1fr; }
+    nav { padding: 1.2rem 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .contact-section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rupsa</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">✦ Available for freelance work</p>
+    <h1 class="hero-name">Rupsa<br><span>Bhaduri</span></h1>
+    <div class="hero-roles">
+      <span class="role-pill pill-1">Programmer</span>
+      <span class="role-pill pill-2">Editor</span>
+      <span class="role-pill pill-3">Photographer</span>
+      <span class="role-pill pill-4">Designer</span>
+    </div>
+    <p class="hero-desc"> Coding ideas into reality, turning raw clips into stories, and capturing moments that deserve to last. I create digital experiences, visuals, and edits designed to leave an impression — wherever they’re seen.
+</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+    <div class="hero-photo-frame">
+      <img src="MyPhoto.JPG.jpg" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Code</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Design</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Photography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Editing</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Creative Direction</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Visual Storytelling</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Code</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Design</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Photography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Editing</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Creative Direction</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Visual Storytelling</span><span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about reveal">
+    <div class="about-text">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">A Creative<br>Generalist.</h2>
+      <p>I'm a <strong>multi-disciplinary creative</strong> who lives at the intersection of technology and art. Whether I'm writing clean code, cutting a reel, or framing a shot — the goal is always the same: make it <strong>unforgettable</strong>.</p>
+      <p>I believe the best work happens when technical skill meets creative instinct. I bring both to every project I take on.</p>
+      <a href="#contact" class="btn btn-primary" style="margin-top:1.5rem;">Hire Me</a>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">BCA</div>
+        <div class="stat-label">Degree & Education</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Disciplines Mastered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <p class="section-label reveal">What I Do</p>
+  <h2 class="section-title reveal">My Skillset.</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-block">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Programming</div>
+      <p class="skill-desc">Building fast, functional, and beautiful web applications and tools from scratch.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">C</span><span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Node.js</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-name">Editing</div>
+      <p class="skill-desc">Crafting compelling video narratives — from raw footage to polished final cut.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Premiere Pro</span>
+        <span class="skill-tag">After Effects</span>
+        <span class="skill-tag">DaVinci</span>
+        <span class="skill-tag">Motion Graphics</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">📷</div>
+      <div class="skill-name">Photography</div>
+      <p class="skill-desc">Finding light, composition, and story in every frame — digital and film.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Portrait</span>
+        <span class="skill-tag">Street</span>
+        <span class="skill-tag">Lightroom</span>
+        <span class="skill-tag">Photoshop</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Design</div>
+      <p class="skill-desc">Creating visual identities, interfaces, and layouts that communicate and convert.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Illustrator</span>
+        <span class="skill-tag">Branding</span>
+        <span class="skill-tag">UI/UX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label reveal">What I've Made</p>
+  <h2 class="section-title reveal">Selected Work.</h2>
+  <div class="work-grid reveal">
+
+    <div class="work-card work-featured">
+      <div class="work-card-img card-c1">💻</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--lime)">Programming</span>
+        <div class="work-title">JobLane — MERN Stack Job Portal</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">A robust, full-stack recruitment platform featuring dynamic job applications, employer dashboards, and real-time status tracking.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-img card-c5">🤖</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--orange)">Programming</span>
+        <div class="work-title">AI Quiz Platform</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">A smart learning web application that generates personalized quizzes and monitors candidate analytics.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-img card-c4">🎨</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--violet)">Design</span>
+        <div class="work-title">UI/UX Brand Design</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">Modern interactive high-fidelity prototypes, logo layouts, and visual identity systems tailored for digital businesses.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-card work-featured">
+      <div class="work-card-img card-c2">📷</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--cyan)">Photography</span>
+        <div class="work-title">"Chasing Shadows" Series</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">A candid collection of high-contrast street moments and curated studio portraits, focused on natural lighting and rich storytelling.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-card work-featured">
+      <div class="work-card-img card-c3">🎬</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--coral)">Video Editing</span>
+        <div class="work-title">Cinematic Motion Showreel</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">A compilation showcase of post-production editing, motion graphics, audio sync, and advanced color grading workflows.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-img card-c6">📚</div>
+      <div class="work-card-overlay">
+        <span class="work-type" style="color:var(--lime)">Programming</span>
+        <div class="work-title">EduHub — E-Learning App</div>
+        <p style="font-size: 0.8rem; color: rgba(245,240,232,0.7); margin-top: 0.4rem; line-height: 1.4; font-family: 'DM Sans', sans-serif;">An online collaborative training platform featuring dynamic lessons, user profiles, and academic course tracking.</p>
+      </div>
+      <div class="work-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div>
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's Build<br>Something.</h2>
+    <p class="contact-desc">Have a project in mind? Want to collaborate or just say hi? My inbox is always open.</p>
+    <br>
+    <p style="font-family:'Space Mono',monospace;font-size:0.75rem;color:rgba(0,0,0,0.5);letter-spacing:0.1em;">✉ bhadurirupsa@gmail.com</p>
+  </div>
+  <form action="https://formsubmit.co/bhadurirupsa@gmail.com" method="POST" class="contact-form">
+    <input class="contact-input" type="text" name="name" placeholder="Your Name" required>
+    <input class="contact-input" type="email" name="email" placeholder="Your Email" required>
+    <input class="contact-input" type="text" name="_subject" placeholder="Subject" required>
+    <textarea class="contact-input contact-textarea" name="message" placeholder="Tell me about your project..." required></textarea>
+    <button type="submit" class="btn-dark">Send Message →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rupsa</div>
+  <div class="footer-copy">© 2026 — All rights reserved</div>
+  <div class="footer-socials">
+    <a href="https://www.instagram.com/_dihlessdad?igsh=ZngxOXlxM21wN3kx" target="_blank">Instagram</a>
+    <a href="https://github.com/rupsabhaduri9-eng" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/rupsa-bhaduri-030276276" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .work-card, .stat-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.backdropFilter = window.scrollY > 50 ? 'blur(12px)' : 'none';
+  });
+
+  // FormSubmit native integration is active
+
+  // Toast helper
+  function showToast(text) {
+    let toast = document.getElementById('toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast';
+      toast.className = 'toast';
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<span>✦</span> ${text}`;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 4000);
+  }
+</script>
+</body>
+</html>
+
+
+
+
